@@ -32,7 +32,8 @@ async def app_lifespan(server: FastMCP) -> AsyncIterator[AppContext]:
     if not token:
         raise RuntimeError(
             "SNYPY_API_TOKEN environment variable is required. "
-            "Generate a token in your Snypy account settings."
+            "Obtain a token via POST /api/v1/auth/token/login with your "
+            "Snypy username and password."
         )
 
     client = SnyPyClient(base_url=base_url, token=token)
