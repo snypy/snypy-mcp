@@ -36,6 +36,7 @@ pip install -e .
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
 | `SNYPY_API_TOKEN` | Yes | — | Your Snypy API authentication token |
+| `SNYPY_BASE_URL` | No | `https://api.snypy.com` | Base URL of your Snypy API instance |
 
 To obtain a token, use the login endpoint (a token management UI is planned):
 
@@ -44,7 +45,6 @@ curl -X POST https://api.snypy.com/api/v1/auth/token/login \
   -H "Content-Type: application/json" \
   -d '{"username": "your-user", "password": "your-password"}'
 ```
-| `SNYPY_BASE_URL` | No | `https://api.snypy.com` | Base URL of your Snypy API instance |
 
 ### Claude Desktop
 
