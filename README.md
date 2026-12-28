@@ -1,7 +1,5 @@
 # Snypy MCP Server
 
-> **Status: in development** — not yet published to PyPI. Install from source.
-
 An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that connects AI assistants to your [Snypy](https://snypy.com) code snippet library. Search, retrieve, and create snippets directly from Claude Desktop, Cursor, Windsurf, and other MCP-compatible clients.
 
 ## Features
@@ -20,6 +18,10 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that c
 - A Snypy account with an API token
 
 ## Installation
+
+```bash
+pip install snypy-mcp
+```
 
 ### From source
 
