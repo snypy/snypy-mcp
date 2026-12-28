@@ -23,6 +23,10 @@ dev = [
     "respx>=0.22",
 ]
 
+[project.urls]
+Homepage = "https://snypy.com"
+Repository = "https://github.com/snypy/snypy-mcp"
+
 [project.scripts]
 snypy-mcp = "snypy_mcp.server:main"
 
