@@ -363,9 +363,10 @@ async def list_team_snippets(
 
 
 @mcp.resource("snypy://recent")
-async def recent_snippets(ctx: Ctx = None) -> str:  # type: ignore[assignment]
+async def recent_snippets() -> str:
     """Your most recently modified snippets."""
-    client = _get_client(ctx)
+    # A resource with parameters is registered as a template and cannot be read by its URI
+    client = _get_client(mcp.get_context())
     try:
         results = await client.search_snippets()
     except Exception:
@@ -380,9 +381,9 @@ async def recent_snippets(ctx: Ctx = None) -> str:  # type: ignore[assignment]
 
 
 @mcp.resource("snypy://favorites")
-async def favorite_snippets(ctx: Ctx = None) -> str:  # type: ignore[assignment]
+async def favorite_snippets() -> str:
     """Your favorited snippets."""
-    client = _get_client(ctx)
+    client = _get_client(mcp.get_context())
     try:
         results = await client.search_snippets(favorite=True)
     except Exception:

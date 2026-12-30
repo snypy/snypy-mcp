@@ -77,3 +77,11 @@ def test_format_snippet_summary_not_favorite_has_no_star():
 def test_format_snippet_summary_author():
     result = _format_snippet_summary(SAMPLE_SNIPPET)
     assert "Author: testuser" in result
+
+
+async def test_resources_are_listed_and_readable():
+    from snypy_mcp.server import mcp
+
+    uris = {str(resource.uri) for resource in await mcp.list_resources()}
+    assert uris == {"snypy://recent", "snypy://favorites"}
+    assert await mcp.list_resource_templates() == []
