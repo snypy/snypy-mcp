@@ -25,6 +25,8 @@ class SnyPyClient:
             timeout=timeout,
         )
 
+        self._scope: tuple[int | None, set[int]] | None = None
+
     async def close(self) -> None:
         await self._client.aclose()
 
@@ -195,3 +197,11 @@ class SnyPyClient:
         resp = await self._client.get("/api/v1/user/current/")
         resp.raise_for_status()
         return resp.json()
+
+    async def get_scope(self) -> tuple[int | None, set[int]]:
+        """Return the id of the current user and the ids of their teams (cached)."""
+        if self._scope is None:
+            user = await self.get_current_user()
+            teams = await self.list_teams()
+            self._scope = (user.get("pk"), {team["pk"] for team in teams})
+        return self._scope
